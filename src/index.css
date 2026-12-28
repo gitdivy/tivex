@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #0a0d10;
+    --bg-secondary: #11161c;
+    --bg-elevated: #171d24;
+    --text-primary: #f2efe9;
+    --text-secondary: #9da6b0;
+    --text-muted: #656e78;
+    --border-hairline: rgba(242, 239, 233, 0.12);
+    --accent-sage: #8ca396;
+    --accent-gold: #d4b483;
+    --glass-bg: rgba(16, 21, 27, 0.72);
+    --stage-glow: radial-gradient(circle at 50% 45%, rgba(140, 163, 150, 0.18), rgba(10, 13, 16, 0.96) 72%);
+  }
+
+  [data-intent="ward"] {
+    --bg-primary: #f4f1ea;
+    --bg-secondary: #eae6dd;
+    --bg-elevated: #ffffff;
+    --text-primary: #14171a;
+    --text-secondary: #535a61;
+    --text-muted: #848b92;
+    --border-hairline: rgba(20, 23, 26, 0.12);
+    --accent-sage: #4c6657;
+    --accent-gold: #9a7b4f;
+    --glass-bg: rgba(244, 241, 234, 0.78);
+    --stage-glow: radial-gradient(circle at 50% 45%, rgba(175, 166, 161, 0.35), rgba(244, 241, 234, 0.98) 72%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* SEASE-inspired chamfered technical button */
+.btn-chamfer {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+/* Subtle film grain overlay */
+.grain-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-hairline);
+  border-radius: 3px;
+}
