@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
-import { PRODUCTS, UNIFORM_COLORWAYS, type Currency, type Product, type Colorway } from '../data/catalog';
+import { PRODUCTS, type Currency, type Product, type Colorway } from '../data/catalog';
 
 interface PatikeStageProps {
   currency: Currency;
@@ -9,10 +9,11 @@ interface PatikeStageProps {
 }
 
 export const PatikeStage: React.FC<PatikeStageProps> = ({ currency, onInspectProduct }) => {
-  const featured = PRODUCTS.slice(0, 4);
+  const featured = PRODUCTS;
   const [index, setIndex] = useState(0);
   const activeProduct = featured[index];
   const [activeColorway, setActiveColorway] = useState<Colorway>(activeProduct.colorways[0]);
+  const displayImage = activeColorway.variantImage || activeProduct.image;
 
   const handleSelectIndex = (nextIdx: number) => {
     const normalized = (nextIdx + featured.length) % featured.length;
@@ -57,19 +58,19 @@ export const PatikeStage: React.FC<PatikeStageProps> = ({ currency, onInspectPro
           {/* Main Floating Product */}
           <AnimatePresence mode="wait">
             <motion.div
-              key={activeProduct.id}
+              key={`${activeProduct.id}-${activeColorway.code}`}
               initial={{ opacity: 0, y: 24, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -24, scale: 0.94 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               whileHover={{ y: -8, scale: 1.02 }}
               onClick={() => onInspectProduct(activeProduct, activeColorway)}
-              className="relative z-10 w-64 sm:w-80 md:w-[390px] aspect-[4/4.3] rounded-2xl overflow-hidden shadow-[0_38px_80px_rgba(0,0,0,0.55)] cursor-pointer border border-white/15 group"
+              className="relative z-10 w-64 sm:w-80 md:w-[390px] aspect-[4/4.3] rounded-2xl overflow-hidden shadow-[0_38px_80px_rgba(0,0,0,0.55)] cursor-pointer border border-white/15 group bg-white"
             >
               <img
-                src={activeProduct.image}
-                alt={activeProduct.name}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                src={displayImage}
+                alt={`${activeProduct.name} — ${activeColorway.name}`}
+                className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
               />
               {/* Subtle colorway tint ring */}
               <div
@@ -163,8 +164,8 @@ export const PatikeStage: React.FC<PatikeStageProps> = ({ currency, onInspectPro
             </div>
           </div>
 
-          <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
-            {UNIFORM_COLORWAYS.map((cw) => {
+          <div className="flex flex-wrap gap-2.5">
+            {activeProduct.colorways.map((cw) => {
               const selected = activeColorway.code === cw.code;
               return (
                 <button

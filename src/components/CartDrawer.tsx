@@ -182,9 +182,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     }}
                   >
                     <img
-                      src={item.product.image}
-                      alt={item.product.name}
-                      className="w-20 h-24 rounded-lg object-cover shrink-0"
+                      src={item.colorway.variantImage || item.product.image}
+                      alt={`${item.product.name} — ${item.colorway.name}`}
+                      className="w-20 h-24 rounded-lg object-cover shrink-0 bg-white"
                     />
                     <div className="flex-1 flex flex-col justify-between">
                       <div>

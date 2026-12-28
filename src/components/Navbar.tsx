@@ -143,10 +143,14 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="font-semibold tracking-[0.32em] text-xs md:text-sm cursor-pointer"
-            style={{ color: 'var(--text-primary)' }}
+            className="flex items-center bg-white/95 px-2.5 py-1 rounded-full cursor-pointer hover:opacity-90 transition-opacity"
+            aria-label="TIVEX Precision Wear Home"
           >
-            TIVEX
+            <img
+              src="/images/logo-horizontal.png"
+              alt="TIVEX Precision Wear"
+              className="h-4 md:h-5 w-auto object-contain"
+            />
           </button>
 
           <span className="h-3.5 w-px" style={{ backgroundColor: 'var(--border-hairline)' }} />

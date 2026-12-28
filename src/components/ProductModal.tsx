@@ -123,9 +123,9 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             style={{ background: selectedColorway.stageBg }}
           >
             <img
-              src={product.image}
-              alt={product.name}
-              className="w-full max-w-sm rounded-xl shadow-2xl object-cover border border-white/15"
+              src={selectedColorway.variantImage || product.image}
+              alt={`${product.name} — ${selectedColorway.name}`}
+              className="w-full max-w-sm rounded-xl shadow-2xl object-contain bg-white border border-white/15"
             />
             <div className="absolute bottom-4 left-4 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md text-[10px] font-mono-tech tracking-[0.16em] text-white border border-white/15">
               {selectedColorway.code} · {selectedColorway.pantone}

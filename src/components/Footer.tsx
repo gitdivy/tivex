@@ -13,10 +13,16 @@ export const Footer: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
           <div className="md:col-span-5 space-y-4">
-            <div className="text-xl font-semibold tracking-[0.34em]">TIVEX</div>
+            <div className="inline-block bg-white rounded-xl p-2.5 border border-black/10 shadow-sm">
+              <img
+                src="/images/logo-stacked.jpg"
+                alt="TIVEX Precision Wear — A Quantum Attire LLP Brand"
+                className="h-16 w-auto object-contain"
+              />
+            </div>
             <p className="text-sm leading-relaxed max-w-sm" style={{ color: 'var(--text-secondary)' }}>
-              Next-generation clinical apparel engineered in India for global operating theatres,
-              surgical teams, and modern medical institutions.
+              TIVEX™ Precision Wear (A Quantum Attire LLP Brand). Clinical apparel engineered in
+              India for global operating theatres and medical institutions.
             </p>
             <div className="text-[10px] font-mono-tech tracking-[0.18em]" style={{ color: 'var(--accent-gold)' }}>
               ISO CLASS 5 · ASTM E2149 · AUTOCLAVE 134°C CERTIFIED

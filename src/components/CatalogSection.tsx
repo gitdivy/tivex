@@ -160,11 +160,14 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                   {/* Colorway Dots */}
                   <div className="flex items-center gap-1.5">
                     {product.colorways.map((cw) => (
-                      <span
+                      <button
+                        type="button"
                         key={cw.code}
                         title={cw.name}
-                        className="w-3.5 h-3.5 rounded-full border border-white/20"
+                        onClick={() => onInspectProduct(product, cw)}
+                        className="w-4 h-4 rounded-full border border-white/25 cursor-pointer hover:scale-125 transition-transform"
                         style={{ backgroundColor: cw.hex }}
+                        aria-label={`Inspect ${product.name} in ${cw.name}`}
                       />
                     ))}
                   </div>
